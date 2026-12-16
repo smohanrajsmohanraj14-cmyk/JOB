@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel - {{ company.name }}{% endblock %}
+
+{% block content %}
+<section class="admin-head">
+  <div>
+    <p class="eyebrow">Admin panel</p>
+    <h1 class="page-title">Admin dashboard</h1>
+    <p class="page-lead">Manage registered users and job applications for <strong>{{ vacancy.title }}</strong> at {{ company.name }}. All data is stored in the local database.</p>
+  </div>
+  <div class="admin-head-actions">
+    <a class="btn btn-ghost" href="{{ url_for('admin_logout') }}">Log out</a>
+  </div>
+</section>
+
+<section class="stats-grid">
+  <div class="stat-card">
+    <span class="stat-label">Registered users</span>
+    <span class="stat-value">{{ total_users }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Total applications</span>
+    <span class="stat-value">{{ total }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Applications today</span>
+    <span class="stat-value">{{ today_count }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Open position</span>
+    <span class="stat-value stat-value-text">{{ vacancy.title }}</span>
+  </div>
+</section>
+
+<section class="panel panel-table" style="margin-bottom: 28px;">
+  <div class="panel-table-head">
+    <div>
+      <h2 class="panel-title">Registered users</h2>
+      <p class="panel-text">User registration details saved in the database (from the user register page).</p>
+    </div>
+  </div>
+
+  {% if users %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>User ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Registered on</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td class="muted">{{ loop.index }}</td>
+          <td class="muted">#{{ u['id'] }}</td>
+          <td>
+            <div class="cell-primary">{{ u['name'] }}</div>
+          </td>
+          <td>{{ u['email'] }}</td>
+          <td>{{ u['phone'] or '-' }}</td>
+          <td class="nowrap">{{ u['created_at'] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon" aria-hidden="true">&#128100;</div>
+    <h3 class="empty-title">No registered users yet</h3>
+    <p class="empty-text">When candidates register on the website, their details will appear here.</p>
+  </div>
+  {% endif %}
+</section>
+
+<section class="panel panel-table">
+  <div class="panel-table-head">
+    <div>
+      <h2 class="panel-title">Job applications</h2>
+      <p class="panel-text">Applications submitted by users. Click an application ID to view full details.</p>
+    </div>
+  </div>
+
+  {% if applications %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Application ID</th>
+          <th>Applicant</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Experience</th>
+          <th>Submitted</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for app in applications %}
+        <tr>
+          <td class="muted">{{ loop.index }}</td>
+          <td><a class="table-link" href="{{ url_for('admin_application_detail', app_id=app['id']) }}">{{ app['application_id'] }}</a></td>
+          <td>
+            <div class="cell-primary">{{ app['full_name'] }}</div>
+            <div class="cell-secondary">{{ app['qualification'] or app['education'] }}</div>
+          </td>
+          <td>{{ app['email'] }}</td>
+          <td>{{ app['phone'] }}</td>
+          <td>{{ app['experience_years'] }}</td>
+          <td class="nowrap">{{ app['submitted_at'] }}</td>
+          <td>
+            <span class="status-badge status-{{ app['status']|lower }}">{{ app['status'] }}</span>
+          </td>
+          <td>
+            <a class="btn btn-small btn-ghost" href="{{ url_for('admin_application_detail', app_id=app['id']) }}">View</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon" aria-hidden="true">&#128196;</div>
+    <h3 class="empty-title">No applications yet</h3>
+    <p class="empty-text">When candidates submit the application form, their details will appear here.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

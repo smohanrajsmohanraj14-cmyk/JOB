@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}User Login - {{ company.name }}{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-card">
+    <p class="eyebrow">Candidate portal</p>
+    <h1 class="auth-title">Log in to your account</h1>
+    <p class="auth-lead">Log in to apply for jobs and track your application status at {{ company.name }}.</p>
+
+    <form method="post" action="{{ url_for('login', next=request.args.get('next', '')) }}" class="auth-form">
+      <label class="field">
+        <span class="field-label">Email address <span class="req">*</span></span>
+        <input class="input" type="email" name="email" required placeholder="you@example.com" value="{{ form.get('email', '') }}" autofocus>
+      </label>
+      <label class="field">
+        <span class="field-label">Password <span class="req">*</span></span>
+        <input class="input" type="password" name="password" required placeholder="Enter your password">
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">Log in</button>
+    </form>
+
+    <p class="auth-alt">Don't have an account? <a class="text-link" href="{{ url_for('register', next=request.args.get('next', '')) }}">Register here</a></p>
+    <p class="auth-back"><a class="text-link" href="{{ url_for('index') }}">&larr; Back to careers page</a></p>
+  </div>
+</section>
+{% endblock %}

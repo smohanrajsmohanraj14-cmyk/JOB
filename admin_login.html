@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Admin Login - {{ company.name }}{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-card">
+    <p class="eyebrow eyebrow-admin">Admin access</p>
+    <h1 class="auth-title">Admin login</h1>
+    <p class="auth-lead">Sign in with the admin account to view and manage job applications submitted to {{ company.name }}. This is a separate login from the candidate/user account.</p>
+
+    <form method="post" action="{{ url_for('admin_login', next=request.args.get('next', '')) }}" class="auth-form">
+      <label class="field">
+        <span class="field-label">Admin username <span class="req">*</span></span>
+        <input class="input" type="text" name="username" required placeholder="Enter admin username" value="admin" autofocus>
+      </label>
+      <label class="field">
+        <span class="field-label">Admin password <span class="req">*</span></span>
+        <input class="input" type="password" name="password" required placeholder="Enter admin password">
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">Sign in as admin</button>
+    </form>
+
+    <p class="auth-hint"><strong>Admin credentials:</strong> username <code>RAVANAN</code> &middot; password <code>RAVANAN1519@</code>. (You can change these with <code>ADMIN_USERNAME</code> and <code>ADMIN_PASSWORD</code> environment variables.)</p>
+    <p class="auth-back auth-back-muted">This page is for administrators only.</p>
+  </div>
+</section>
+{% endblock %}

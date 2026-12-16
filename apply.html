@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+{% block title %}Apply - {{ vacancy.title }} | {{ company.name }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <p class="eyebrow">Job application</p>
+  <h1 class="page-title">Apply for {{ vacancy.title }}</h1>
+  <p class="page-lead">Fill in your details below. Fields marked <span class="req">*</span> are required. After you submit, your application is saved to our database and visible to the admin team.</p>
+  {% if user %}
+  <div class="applicant-banner">
+    <span class="applicant-banner-label">Applying as</span>
+    <span class="applicant-banner-name">{{ user['name'] }}</span>
+    <span class="applicant-banner-email">({{ user['email'] }})</span>
+  </div>
+  {% endif %}
+  <div class="job-summary-strip">
+    <span><strong>Company:</strong> {{ company.name }}</span>
+    <span class="sep"></span>
+    <span><strong>Job ID:</strong> {{ vacancy.id }}</span>
+    <span class="sep"></span>
+    <span><strong>Location:</strong> {{ vacancy.location }}</span>
+    <span class="sep"></span>
+    <span><strong>Type:</strong> {{ vacancy.type }}</span>
+  </div>
+</section>
+
+<form class="form-card" method="post" action="{{ url_for('apply') }}" novalidate>
+  <div class="form-section">
+    <div class="form-section-head">
+      <span class="section-num">01</span>
+      <div>
+        <h2 class="form-section-title">Personal details</h2>
+        <p class="form-section-desc">Tell us who you are.</p>
+      </div>
+    </div>
+    <div class="field-grid">
+      <label class="field">
+        <span class="field-label">Full name <span class="req">*</span></span>
+        <input class="input" type="text" name="full_name" required placeholder="e.g. Priya Sharma" value="{{ form.get('full_name', '') }}">
+      </label>
+      <label class="field">
+        <span class="field-label">Father's / Guardian's name</span>
+        <input class="input" type="text" name="father_name" placeholder="e.g. Rajesh Sharma" value="{{ form.get('father_name', '') }}">
+      </label>
+      <label class="field">
+        <span class="field-label">Date of birth <span class="req">*</span></span>
+        <input class="input" type="date" name="dob" required value="{{ form.get('dob', '') }}">
+      </label>
+      <label class="field">
+        <span class="field-label">Gender <span class="req">*</span></span>
+        <select class="input" name="gender" required>
+          <option value="" {% if not form.get('gender') %}selected{% endif %}>Select gender</option>
+          <option value="Male" {% if form.get('gender') == 'Male' %}selected{% endif %}>Male</option>
+          <option value="Female" {% if form.get('gender') == 'Female' %}selected{% endif %}>Female</option>
+          <option value="Other" {% if form.get('gender') == 'Other' %}selected{% endif %}>Other</option>
+          <option value="Prefer not to say" {% if form.get('gender') == 'Prefer not to say' %}selected{% endif %}>Prefer not to say</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">Email address <span class="req">*</span></span>
+        <input class="input" type="email" name="email" required placeholder="you@example.com" value="{{ form.get('email', '') }}">
+      </label>
+      <label class="field">
+        <span class="field-label">Phone number <span class="req">*</span></span>
+        <input class="input" type="tel" name="phone" required placeholder="+91 98765 43210" value="{{ form.get('phone', '') }}">
+      </label>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="form-section-head">
+      <span class="section-num">02</span>
+      <div>
+        <h2 class="form-section-title">Address</h2>
+        <p class="form-section-desc">Where can we reach you?</p>
+      </div>
+    </div>
+    <div class="field-grid">
+      <label class="field field-full">
+        <span class="field-label">Street address <span class="req">*</span></span>
+        <input class="input" type="text" name="address" required placeholder="House no., street, area" value="{{ form.get('address', '') }}">
+      </label>
+      <label class="field">
+        <span class="field-label">City <span class="req">*</span></span>
+        <input class="input" type="text" name="city" required placeholder="e.g. Bengaluru" value="{{ form.get('city', '') }}">
+      </label>
+      <label class="field">
+        <span class="field-label">State <span class="req">*</span></span>
+        <input class="input" type="text" name="state" required placeholder="e.g. Karnataka" value="{{ form.get('state', '') }}">
+      </label>
+      <label class="field">
+        <span class="field-label">Pincode <span class="req">*</span></span>
+        <input class="input" type="text" name="pincode" required placeholder="e.g. 560001" value="{{ form.get('pincode', '') }}">
+      </label>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="form-section-head">
+      <span class="section-num">03</span>
+      <div>
+        <h2 class="form-section-title">Education</h2>
+        <p class="form-section-desc">Your highest qualification.</p>
+      </div>
+    </div>
+    <div class="field-grid">
+      <label class="field">
+        <span class="field-label">Highest education <span class="req">*</span></span>
+        <select class="input" name="education" required>
+          <option value="" {% if not form.get('education') %}selected{% endif %}>Select level</option>
+          <option value="10th / SSLC" {% if form.get('education') == '10th / SSLC' %}selected{% endif %}>10th / SSLC</option>
+          <option value="12th / PUC / Diploma" {% if form.get('education') == '12th / PUC / Diploma' %}selected{% endif %}>12th / PUC / Diploma</option>
+          <option value="Bachelor's Degree" {% if form.get('education') == "Bachelor's Degree" %}selected{% endif %}>Bachelor's Degree</option>
+          <option value="Master's Degree" {% if form.get('education') == "Master's Degree" %}selected{% endif %}>Master's Degree</option>
+          <option value="PhD" {% if form.get('education') == 'PhD' %}selected{% endif %}>PhD</option>
+          <option value="Other" {% if form.get('education') == 'Other' %}selected{% endif %}>Other</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">Qualification / degree name <span class="req">*</span></span>
+        <input class="input" type="text" name="qualification" required placeholder="e.g. B.E. in Computer Science" value="{{ form.get('qualification', '') }}">
+      </label>
+      <label class="field">
+        <span class="field-label">Year of passing <span class="req">*</span></span>
+        <input class="input" type="text" name="passing_year" required placeholder="e.g. 2025" value="{{ form.get('passing_year', '') }}">
+      </label>
+      <label class="field">
+        <span class="field-label">Percentage / CGPA</span>
+        <input class="input" type="text" name="percentage" placeholder="e.g. 78% or 8.2 CGPA" value="{{ form.get('percentage', '') }}">
+      </label>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="form-section-head">
+      <span class="section-num">04</span>
+      <div>
+        <h2 class="form-section-title">Experience &amp; skills</h2>
+        <p class="form-section-desc">Your professional background.</p>
+      </div>
+    </div>
+    <div class="field-grid">
+      <label class="field">
+        <span class="field-label">Total experience <span class="req">*</span></span>
+        <select class="input" name="experience_years" required>
+          <option value="" {% if not form.get('experience_years') %}selected{% endif %}>Select experience</option>
+          <option value="Fresher" {% if form.get('experience_years') == 'Fresher' %}selected{% endif %}>Fresher</option>
+          <option value="0-1 years" {% if form.get('experience_years') == '0-1 years' %}selected{% endif %}>0-1 years</option>
+          <option value="1-2 years" {% if form.get('experience_years') == '1-2 years' %}selected{% endif %}>1-2 years</option>
+          <option value="2-5 years" {% if form.get('experience_years') == '2-5 years' %}selected{% endif %}>2-5 years</option>
+          <option value="5+ years" {% if form.get('experience_years') == '5+ years' %}selected{% endif %}>5+ years</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">Current company (if any)</span>
+        <input class="input" type="text" name="current_company" placeholder="e.g. ABC Technologies" value="{{ form.get('current_company', '') }}">
+      </label>
+      <label class="field">
+        <span class="field-label">Current / last role</span>
+        <input class="input" type="text" name="current_role" placeholder="e.g. Intern / Web Developer" value="{{ form.get('current_role', '') }}">
+      </label>
+      <label class="field">
+        <span class="field-label">Expected salary (per annum)</span>
+        <input class="input" type="text" name="expected_salary" placeholder="e.g. INR 3,60,000" value="{{ form.get('expected_salary', '') }}">
+      </label>
+      <label class="field field-full">
+        <span class="field-label">Key skills <span class="req">*</span></span>
+        <input class="input" type="text" name="skills" required placeholder="e.g. HTML, CSS, JavaScript, Python, Git" value="{{ form.get('skills', '') }}">
+        <span class="field-hint">Separate skills with commas.</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="form-section-head">
+      <span class="section-num">05</span>
+      <div>
+        <h2 class="form-section-title">Availability &amp; links</h2>
+        <p class="form-section-desc">A few final details.</p>
+      </div>
+    </div>
+    <div class="field-grid">
+      <label class="field">
+        <span class="field-label">Notice period</span>
+        <select class="input" name="notice_period">
+          <option value="" {% if not form.get('notice_period') %}selected{% endif %}>Select notice period</option>
+          <option value="Immediate" {% if form.get('notice_period') == 'Immediate' %}selected{% endif %}>Immediate</option>
+          <option value="15 days" {% if form.get('notice_period') == '15 days' %}selected{% endif %}>15 days</option>
+          <option value="30 days" {% if form.get('notice_period') == '30 days' %}selected{% endif %}>30 days</option>
+          <option value="60 days" {% if form.get('notice_period') == '60 days' %}selected{% endif %}>60 days</option>
+          <option value="90 days" {% if form.get('notice_period') == '90 days' %}selected{% endif %}>90 days</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">Preferred start date <span class="req">*</span></span>
+        <input class="input" type="date" name="preferred_start_date" required value="{{ form.get('preferred_start_date', '') }}">
+      </label>
+      <label class="field">
+        <span class="field-label">LinkedIn profile (optional)</span>
+        <input class="input" type="url" name="linkedin" placeholder="https://www.linkedin.com/in/..." value="{{ form.get('linkedin', '') }}">
+      </label>
+      <label class="field">
+        <span class="field-label">Portfolio / GitHub (optional)</span>
+        <input class="input" type="url" name="portfolio" placeholder="https://..." value="{{ form.get('portfolio', '') }}">
+      </label>
+      <label class="field field-full">
+        <span class="field-label">Cover letter / why should we hire you? <span class="req">*</span></span>
+        <textarea class="input input-textarea" name="cover_letter" rows="6" required placeholder="Write a short note about yourself, your interest in this role, and what you can bring to {{ company.name }}.">{{ form.get('cover_letter', '') }}</textarea>
+      </label>
+    </div>
+  </div>
+
+  <div class="form-section form-section-last">
+    <label class="declaration">
+      <input class="declaration-check" type="checkbox" name="declaration" value="1" {% if form.get('declaration') %}checked{% endif %} required>
+      <span class="declaration-text">
+        <span class="declaration-title">Declaration <span class="req">*</span></span>
+        <span class="declaration-desc">I hereby declare that the information provided above is true and correct to the best of my knowledge. I understand that any false information may lead to disqualification.</span>
+      </span>
+    </label>
+
+    <div class="form-actions">
+      <p class="form-actions-note">By submitting, your application details will be saved in the {{ company.name }} recruitment database.</p>
+      <div class="form-actions-buttons">
+        <a class="btn btn-ghost" href="{{ url_for('index') }}">Cancel</a>
+        <button class="btn btn-primary" type="submit">Submit application</button>
+      </div>
+    </div>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}{{ vacancy.title }} - {{ company.name }} Careers{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">We're hiring</p>
+    <h1 class="hero-title">Build your career at <span class="accent">{{ company.name }}</span></h1>
+    <p class="hero-lead">{{ company.about }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ url_for('apply') }}">Apply for this position</a>
+      <div class="hero-note">
+        <span class="dot"></span>
+        <span>{{ vacancy.openings }} openings &middot; Apply by {{ vacancy.deadline }}</span>
+      </div>
+    </div>
+    <p class="hero-login-hint">
+      {% if current_user %}
+        You are logged in as <strong>{{ current_user['name'] }}</strong>. You can fill the form and submit your application.
+      {% else %}
+        To apply, please <a class="text-link" href="{{ url_for('register') }}">register</a> or <a class="text-link" href="{{ url_for('login') }}">log in</a> with your user account.
+      {% endif %}
+    </p>
+  </div>
+  <div class="hero-card">
+    <div class="hero-card-top">
+      <span class="pill pill-green">Open position</span>
+      <span class="job-id">Job ID: {{ vacancy.id }}</span>
+    </div>
+    <h2 class="hero-card-title">{{ vacancy.title }}</h2>
+    <p class="hero-card-dept">{{ vacancy.department }} &middot; {{ vacancy.type }}</p>
+    <ul class="meta-list">
+      <li class="meta-item">
+        <span class="meta-label">Location</span>
+        <span class="meta-value">{{ vacancy.location }}</span>
+      </li>
+      <li class="meta-item">
+        <span class="meta-label">Experience</span>
+        <span class="meta-value">{{ vacancy.experience }}</span>
+      </li>
+      <li class="meta-item">
+        <span class="meta-label">Salary</span>
+        <span class="meta-value">{{ vacancy.salary }}</span>
+      </li>
+      <li class="meta-item">
+        <span class="meta-label">Deadline</span>
+        <span class="meta-value">{{ vacancy.deadline }}</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="content-grid">
+  <div class="panel">
+    <p class="panel-label">About the role</p>
+    <h2 class="panel-title">Job description</h2>
+    <p class="panel-text">{{ vacancy.description }}</p>
+
+    <h3 class="subheading">Responsibilities</h3>
+    <ul class="check-list">
+      {% for item in vacancy.responsibilities %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+
+    <h3 class="subheading">Requirements</h3>
+    <ul class="check-list">
+      {% for item in vacancy.requirements %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <aside class="panel panel-side">
+    <p class="panel-label">Company details</p>
+    <h2 class="panel-title">About {{ company.name }}</h2>
+    <p class="panel-text">{{ company.about }}</p>
+    <div class="info-rows">
+      <div class="info-row">
+        <span class="info-k">Location</span>
+        <span class="info-v">{{ company.location }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-k">Email</span>
+        <span class="info-v">{{ company.email }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-k">Phone</span>
+        <span class="info-v">{{ company.phone }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-k">Website</span>
+        <span class="info-v">{{ company.website }}</span>
+      </div>
+    </div>
+    <div class="side-cta">
+      <p class="side-cta-text">Ready to join the team?</p>
+      <a class="btn btn-primary btn-block" href="{{ url_for('apply') }}">Fill application form</a>
+      <p class="side-cta-note">It takes about 5 minutes. You’ll need a user account to apply. Your details are saved securely in our database.</p>
+    </div>
+  </aside>
+</section>
+{% endblock %}

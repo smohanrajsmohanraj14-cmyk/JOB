@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}My Applications - {{ company.name }}{% endblock %}
+
+{% block content %}
+<section class="admin-head">
+  <div>
+    <p class="eyebrow">Candidate portal</p>
+    <h1 class="page-title">My applications</h1>
+    <p class="page-lead">Hello, <strong>{{ user['name'] }}</strong>. Here you can see the applications you have submitted to {{ company.name }}.</p>
+  </div>
+  <div class="admin-head-actions">
+    <a class="btn btn-primary" href="{{ url_for('apply') }}">Apply for a job</a>
+  </div>
+</section>
+
+<section class="panel panel-table">
+  <div class="panel-table-head">
+    <div>
+      <h2 class="panel-title">Your submitted applications</h2>
+      <p class="panel-text">These are saved in our database. The admin team can review and update the status.</p>
+    </div>
+  </div>
+
+  {% if applications %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Application ID</th>
+          <th>Position</th>
+          <th>Submitted</th>
+          <th>Status</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for app in applications %}
+        <tr>
+          <td class="muted">{{ loop.index }}</td>
+          <td><span class="table-id">{{ app['application_id'] }}</span></td>
+          <td>
+            <div class="cell-primary">{{ app['job_title'] }}</div>
+            <div class="cell-secondary">{{ app['company_name'] }} &middot; {{ app['job_id'] }}</div>
+          </td>
+          <td class="nowrap">{{ app['submitted_at'] }}</td>
+          <td><span class="status-badge status-{{ app['status']|lower }}">{{ app['status'] }}</span></td>
+          <td><a class="btn btn-small btn-ghost" href="{{ url_for('success', application_id=app['application_id']) }}">View</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon" aria-hidden="true">&#128196;</div>
+    <h3 class="empty-title">No applications yet</h3>
+    <p class="empty-text">You haven't submitted any job application yet. When you apply, your details will be saved and shown here.</p>
+    <a class="btn btn-primary" href="{{ url_for('apply') }}">Apply now</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

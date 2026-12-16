@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Application {{ application['application_id'] }} - Admin | {{ company.name }}{% endblock %}
+
+{% block content %}
+<section class="admin-head">
+  <div>
+    <p class="eyebrow"><a class="text-link" href="{{ url_for('admin') }}">&larr; Back to all applications</a></p>
+    <h1 class="page-title">Application details</h1>
+    <p class="page-lead">Review the full application submitted to {{ company.name }}.</p>
+  </div>
+  <div class="admin-head-actions">
+    <a class="btn btn-ghost" href="{{ url_for('admin_logout') }}">Log out</a>
+  </div>
+</section>
+
+<div class="detail-layout">
+  <section class="panel detail-main">
+    <div class="detail-header">
+      <div>
+        <p class="detail-id">{{ application['application_id'] }}</p>
+        <h2 class="detail-name">{{ application['full_name'] }}</h2>
+        <p class="detail-sub">Applied for <strong>{{ application['job_title'] }}</strong> ({{ application['job_id'] }}) &middot; Submitted {{ application['submitted_at'] }}</p>
+      </div>
+      <span class="status-badge status-{{ application['status']|lower }} status-badge-lg">{{ application['status'] }}</span>
+    </div>
+
+    <div class="detail-section">
+      <h3 class="detail-section-title">Personal details</h3>
+      <div class="detail-grid">
+        <div class="detail-field"><span class="detail-k">Full name</span><span class="detail-v">{{ application['full_name'] }}</span></div>
+        <div class="detail-field"><span class="detail-k">Father's / Guardian's name</span><span class="detail-v">{{ application['father_name'] or '-' }}</span></div>
+        <div class="detail-field"><span class="detail-k">Date of birth</span><span class="detail-v">{{ application['dob'] or '-' }}</span></div>
+        <div class="detail-field"><span class="detail-k">Gender</span><span class="detail-v">{{ application['gender'] or '-' }}</span></div>
+        <div class="detail-field"><span class="detail-k">Email</span><span class="detail-v"><a class="text-link" href="mailto:{{ application['email'] }}">{{ application['email'] }}</a></span></div>
+        <div class="detail-field"><span class="detail-k">Phone</span><span class="detail-v"><a class="text-link" href="tel:{{ application['phone'] }}">{{ application['phone'] }}</a></span></div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h3 class="detail-section-title">Address</h3>
+      <div class="detail-grid">
+        <div class="detail-field detail-field-full"><span class="detail-k">Street address</span><span class="detail-v">{{ application['address'] or '-' }}</span></div>
+        <div class="detail-field"><span class="detail-k">City</span><span class="detail-v">{{ application['city'] or '-' }}</span></div>
+        <div class="detail-field"><span class="detail-k">State</span><span class="detail-v">{{ application['state'] or '-' }}</span></div>
+        <div class="detail-field"><span class="detail-k">Pincode</span><span class="detail-v">{{ application['pincode'] or '-' }}</span></div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h3 class="detail-section-title">Education</h3>
+      <div class="detail-grid">
+        <div class="detail-field"><span class="detail-k">Highest education</span><span class="detail-v">{{ application['education'] or '-' }}</span></div>
+        <div class="detail-field"><span class="detail-k">Qualification / degree</span><span class="detail-v">{{ application['qualification'] or '-' }}</span></div>
+        <div class="detail-field"><span class="detail-k">Year of passing</span><span class="detail-v">{{ application['passing_year'] or '-' }}</span></div>
+        <div class="detail-field"><span class="detail-k">Percentage / CGPA</span><span class="detail-v">{{ application['percentage'] or '-' }}</span></div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h3 class="detail-section-title">Experience &amp; skills</h3>
+      <div class="detail-grid">
+        <div class="detail-field"><span class="detail-k">Total experience</span><span class="detail-v">{{ application['experience_years'] or '-' }}</span></div>
+        <div class="detail-field"><span class="detail-k">Current company</span><span class="detail-v">{{ application['current_company'] or '-' }}</span></div>
+        <div class="detail-field"><span class="detail-k">Current / last role</span><span class="detail-v">{{ application['current_role'] or '-' }}</span></div>
+        <div class="detail-field"><span class="detail-k">Expected salary</span><span class="detail-v">{{ application['expected_salary'] or '-' }}</span></div>
+        <div class="detail-field detail-field-full"><span class="detail-k">Skills</span><span class="detail-v">{{ application['skills'] or '-' }}</span></div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h3 class="detail-section-title">Availability &amp; links</h3>
+      <div class="detail-grid">
+        <div class="detail-field"><span class="detail-k">Notice period</span><span class="detail-v">{{ application['notice_period'] or '-' }}</span></div>
+        <div class="detail-field"><span class="detail-k">Preferred start date</span><span class="detail-v">{{ application['preferred_start_date'] or '-' }}</span></div>
+        <div class="detail-field">
+          <span class="detail-k">LinkedIn</span>
+          <span class="detail-v">
+            {% if application['linkedin'] %}
+              <a class="text-link" href="{{ application['linkedin'] }}" target="_blank" rel="noopener">{{ application['linkedin'] }}</a>
+            {% else %}-{% endif %}
+          </span>
+        </div>
+        <div class="detail-field">
+          <span class="detail-k">Portfolio / GitHub</span>
+          <span class="detail-v">
+            {% if application['portfolio'] %}
+              <a class="text-link" href="{{ application['portfolio'] }}" target="_blank" rel="noopener">{{ application['portfolio'] }}</a>
+            {% else %}-{% endif %}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-section detail-section-last">
+      <h3 class="detail-section-title">Cover letter</h3>
+      <div class="cover-letter">{{ application['cover_letter'] or '-' }}</div>
+    </div>
+  </section>
+
+  <aside class="panel detail-side">
+    <h3 class="detail-section-title">Manage application</h3>
+    <p class="panel-text">Update the status of this application.</p>
+
+    <form method="post" action="{{ url_for('admin_update_status', app_id=application['id']) }}" class="status-form">
+      <label class="field">
+        <span class="field-label">Status</span>
+        <select class="input" name="status">
+          {% for s in ['New', 'Reviewed', 'Shortlisted', 'Rejected', 'Hired'] %}
+          <option value="{{ s }}" {% if application['status'] == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">Update status</button>
+    </form>
+
+    <div class="side-divider"></div>
+
+    <h3 class="detail-section-title">Meta</h3>
+    <div class="meta-compact">
+      <div class="meta-compact-row"><span class="detail-k">Record ID</span><span class="detail-v">#{{ application['id'] }}</span></div>
+      <div class="meta-compact-row"><span class="detail-k">Company</span><span class="detail-v">{{ application['company_name'] }}</span></div>
+      <div class="meta-compact-row"><span class="detail-k">Submitted</span><span class="detail-v">{{ application['submitted_at'] }}</span></div>
+      <div class="meta-compact-row"><span class="detail-k">Declaration</span><span class="detail-v">{{ 'Accepted' if application['declaration'] else 'Not accepted' }}</span></div>
+      <div class="meta-compact-row"><span class="detail-k">User account ID</span><span class="detail-v">{{ application['user_id'] if application['user_id'] else '-' }}</span></div>
+    </div>
+
+    <div class="side-divider"></div>
+
+    <form method="post" action="{{ url_for('admin_delete_application', app_id=application['id']) }}" onsubmit="return confirm('Delete this application permanently? This cannot be undone.');">
+      <button class="btn btn-danger btn-block" type="submit">Delete application</button>
+    </form>
+  </aside>
+</div>
+{% endblock %}

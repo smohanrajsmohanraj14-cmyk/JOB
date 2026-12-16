@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Application Submitted - {{ company.name }}{% endblock %}
+
+{% block content %}
+<section class="success-wrap">
+  <div class="success-card">
+    <div class="success-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+      </svg>
+    </div>
+    <p class="eyebrow">Application received</p>
+    <h1 class="success-title">Thank you for applying!</h1>
+    <p class="success-lead">
+      Your application for <strong>{{ vacancy.title }}</strong> at <strong>{{ company.name }}</strong> has been submitted successfully.
+      Your details have been saved to our database.
+    </p>
+
+    {% if application %}
+    <div class="receipt">
+      <div class="receipt-row">
+        <span class="receipt-k">Application ID</span>
+        <span class="receipt-v receipt-id">{{ application['application_id'] }}</span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-k">Applicant name</span>
+        <span class="receipt-v">{{ application['full_name'] }}</span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-k">Email</span>
+        <span class="receipt-v">{{ application['email'] }}</span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-k">Position</span>
+        <span class="receipt-v">{{ application['job_title'] }} ({{ application['job_id'] }})</span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-k">Submitted on</span>
+        <span class="receipt-v">{{ application['submitted_at'] }}</span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-k">Status</span>
+        <span class="receipt-v"><span class="status-badge status-new">{{ application['status'] }}</span></span>
+      </div>
+    </div>
+    <p class="success-note">Please save your <strong>Application ID</strong> for future reference. Our recruitment team will review your application and contact you if you are shortlisted.</p>
+    {% else %}
+    <div class="receipt">
+      <div class="receipt-row">
+        <span class="receipt-k">Application ID</span>
+        <span class="receipt-v receipt-id">{{ application_id or 'N/A' }}</span>
+      </div>
+    </div>
+    <p class="success-note">Your application has been recorded. Our recruitment team will contact you if you are shortlisted.</p>
+    {% endif %}
+
+    <div class="success-actions">
+      <a class="btn btn-primary" href="{{ url_for('my_applications') }}">View my applications</a>
+      <a class="btn btn-ghost" href="{{ url_for('index') }}">Back to job page</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
